@@ -1,0 +1,50 @@
+{
+  "name": "dsh-speccode",
+  "version": "0.1.0",
+  "description": "Speccode workflow-orchestration tools for DeepSeek Harness: ten engine tools bridged over stdio MCP plus one meta tool that serves the 23 command playbooks.",
+  "type": "module",
+  "license": "MIT",
+  "author": "vip-pan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vip-pan/dsh-speccode.git"
+  },
+  "homepage": "https://github.com/vip-pan/dsh-speccode#readme",
+  "bugs": {
+    "url": "https://github.com/vip-pan/dsh-speccode/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "speccode",
+    "workflow",
+    "git",
+    "mcp"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib/",
+    "tools.json",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1-rc.2 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

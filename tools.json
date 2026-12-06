@@ -1,0 +1,241 @@
+{
+  "generatedBy": "node tools/gen-tools-json.mjs /Users/game-netease/workspaces/plugin/speccode-development /Users/game-netease/workspaces/plugin/speccode-development/skills",
+  "speccodeVersion": "0.9.3",
+  "contractVersion": "4",
+  "speccodeCommands": [
+    "applying",
+    "archiving",
+    "brainstorming",
+    "creating-feature",
+    "creating-worktree",
+    "dispatching-parallel-agents",
+    "executing-plans",
+    "exploring",
+    "finishing-feature",
+    "finishing-worktree",
+    "init",
+    "proposing",
+    "receiving-code-review",
+    "requesting-code-review",
+    "reset",
+    "status",
+    "subagent-driven-development",
+    "syncing",
+    "systematic-debugging",
+    "test-driven-development",
+    "testing",
+    "verification-before-completion",
+    "writing-plans"
+  ],
+  "tools": [
+    {
+      "name": "read-config",
+      "description": "Read .speccode/config.json (config is null when missing).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Directory inside the target repository (any worktree). Defaults to the server process cwd."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "write-config",
+      "description": "Atomically write .speccode/config.json.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Directory inside the target repository (any worktree). Defaults to the server process cwd."
+          },
+          "payload": {
+            "type": "object",
+            "description": "The full config object (what the CLI reads from stdin)."
+          }
+        },
+        "required": [
+          "payload"
+        ]
+      }
+    },
+    {
+      "name": "backup-config",
+      "description": "Copy config.json to a timestamped .bak file.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Directory inside the target repository (any worktree). Defaults to the server process cwd."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "default-branch",
+      "description": "Resolve the repository's default (trunk) branch at runtime: origin/HEAD, then local main, then local master, then a \"main\" last resort; returns {branch, source}.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Directory inside the target repository (any worktree). Defaults to the server process cwd."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "parse-branch",
+      "description": "Parse a branch name into kind feature / sub / legacy. Numbered forms: <type>/<8-char id>-<title> and worktree/<parentId>-<title>; a legacy <type>/<slug> is still accepted. Pure function, no git.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Directory inside the target repository (any worktree). Defaults to the server process cwd."
+          },
+          "branch": {
+            "type": "string",
+            "description": "Branch key: <type>/<8-char id>-<title> (type: feature|bugfix|refactor|chore), worktree/<parentId>-<title>, or a legacy <type>/<slug>."
+          }
+        },
+        "required": [
+          "branch"
+        ]
+      }
+    },
+    {
+      "name": "new-branch-id",
+      "description": "Generate a fresh 8-char lowercase hex branch id that no existing local or remote-tracking numbered branch uses.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Directory inside the target repository (any worktree). Defaults to the server process cwd."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "query-pr",
+      "description": "Query the state of a pull/merge request through the configured PR tool.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Directory inside the target repository (any worktree). Defaults to the server process cwd."
+          },
+          "number": {
+            "type": "string",
+            "description": "PR / MR number as a numeric string."
+          }
+        },
+        "required": [
+          "number"
+        ]
+      }
+    },
+    {
+      "name": "run-hook",
+      "description": "Run the lifecycle hook configured for an event (warn-only; the result is always ok:true).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Directory inside the target repository (any worktree). Defaults to the server process cwd."
+          },
+          "event": {
+            "type": "string",
+            "description": "Lifecycle event name, e.g. onProposed."
+          },
+          "fragment": {
+            "type": "object",
+            "description": "Caller payload fragment merged under the engine envelope (what the CLI reads from stdin)."
+          }
+        },
+        "required": [
+          "event"
+        ]
+      }
+    },
+    {
+      "name": "repo-merge-config",
+      "description": "Read the repository merge settings through the PR tool and report whether it is squash-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Directory inside the target repository (any worktree). Defaults to the server process cwd."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "contract-version",
+      "description": "Report the prose↔engine contract version, the engine version and the supported MCP protocol revisions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Directory inside the target repository (any worktree). Defaults to the server process cwd."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "speccode_skill",
+      "description": "Fetch the full instruction playbook (SKILL.md prose) for one speccode workflow command. Call this before running a speccode flow: the returned text tells you which questions to ask, which engine tools or CLI verbs to invoke, and how to validate the result.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "description": "One speccode workflow command name.",
+            "enum": [
+              "applying",
+              "archiving",
+              "brainstorming",
+              "creating-feature",
+              "creating-worktree",
+              "dispatching-parallel-agents",
+              "executing-plans",
+              "exploring",
+              "finishing-feature",
+              "finishing-worktree",
+              "init",
+              "proposing",
+              "receiving-code-review",
+              "requesting-code-review",
+              "reset",
+              "status",
+              "subagent-driven-development",
+              "syncing",
+              "systematic-debugging",
+              "test-driven-development",
+              "testing",
+              "verification-before-completion",
+              "writing-plans"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "command"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Speccode",
+    "description": "Speccode workflow orchestration backed by the speccode engine: read and write the project config, resolve the default branch, parse numbered flow branches, mint branch ids, query pull requests, run lifecycle hooks, inspect merge settings, and fetch any of the 23 command playbooks before running a flow. One registration serves every workspace: each call resolves the session's working directory to its repository, starts a speccode-mcp process for that repository on first use, and recycles it after ten idle minutes. The speccode engine is installed separately (npm i -g speccode)."
+  }
+}

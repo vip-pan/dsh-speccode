@@ -1,0 +1,8 @@
+# dsh-speccode — speccode workflow orchestration tools for DeepSeek Harness.
+# One Host row serves every session and workspace: each call resolves the
+# session's working directory to a repository root, then reuses (or starts) one
+# speccode-mcp child process for that repository (cwd = the repo root).
+- insert:
+    - id: speccode
+      name: dsh-speccode
+      config: {}

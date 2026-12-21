@@ -24,7 +24,7 @@
 
 | 子变更 | 分支 | 依赖 | 状态 | 说明 |
 |---|---|---|---|---|
-| 5f2bb283-sync-speccode-0-9-7 | worktree/5f2bb283-sync-speccode-0-9-7 | — | in_progress | 从 v0.9.7 重生成 tools.json,README 补 id 校验与 Node >= 24 说明,E2E 加 id 断言,版本 0.1.1 |
+| 5f2bb283-sync-speccode-0-9-7 | worktree/5f2bb283-sync-speccode-0-9-7 | — | done | 从 v0.9.7 重生成 tools.json,README 补 id 校验与 Node >= 24 说明,E2E 加 id 断言,版本 0.1.1 |
 
 状态取值:`planned` 计划未开工、`in_progress` 开发中、`testing` 测试分支循环中、`done` 已落地、`cancelled` 已取消。依赖列:仓内写 `<子变更>`,跨仓写 `<repo>:<sub-slug>`,无依赖写 `—`。
 

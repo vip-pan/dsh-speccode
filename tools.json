@@ -1,6 +1,6 @@
 {
-  "generatedBy": "node tools/gen-tools-json.mjs /Users/game-netease/workspaces/plugin/speccode-development /Users/game-netease/workspaces/plugin/speccode-development/skills",
-  "speccodeVersion": "0.9.3",
+  "generatedBy": "node tools/gen-tools-json.mjs /tmp/speccode-v0.9.7 /tmp/speccode-v0.9.7/skills",
+  "speccodeVersion": "0.9.7",
   "contractVersion": "4",
   "speccodeCommands": [
     "applying",
@@ -112,13 +112,17 @@
     },
     {
       "name": "new-branch-id",
-      "description": "Generate a fresh 8-char lowercase hex branch id that no existing local or remote-tracking numbered branch uses.",
+      "description": "Generate a fresh 8-char lowercase hex branch id that no existing local or remote-tracking numbered branch uses, or validate an explicit id for multi-repository reuse.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "cwd": {
             "type": "string",
             "description": "Directory inside the target repository (any worktree). Defaults to the server process cwd."
+          },
+          "id": {
+            "type": "string",
+            "description": "Optional 8-char lowercase hex branch id ([0-9a-f]{8}) to reuse across repositories; rejected if invalid or already used in this repository."
           }
         },
         "required": []

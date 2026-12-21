@@ -29,7 +29,7 @@ the profile gains one row (`speccode`) and no client UI.
 | `backup-config` | Copy config.json to a timestamped .bak file. |
 | `default-branch` | Resolve the repository's default (trunk) branch at runtime. |
 | `parse-branch` | Parse a branch name into its kind and number (`<type>/<8-hex> ...`). |
-| `new-branch-id` | Mint a fresh 8-hex branch id unused locally or remotely. |
+| `new-branch-id` | Mint a fresh 8-hex branch id unused locally or remotely, or validate a caller-supplied `id` so several repositories can share one feature id. |
 | `query-pr` | Query pull/merge request state through the configured PR tool. |
 | `run-hook` | Run the lifecycle hook configured for an event (warn-only). |
 | `repo-merge-config` | Read merge settings and report whether the repo is merge-ready. |
@@ -75,8 +75,12 @@ playbook reader. Install the engine once, globally:
 npm i -g speccode
 ```
 
-- The `speccode` npm package (>= 0.9.3) - it provides both `speccode-mcp`
-  and the `skills/` playbooks this plugin serves.
+- The `speccode` npm package (>= 0.9.7) - it provides both `speccode-mcp`
+  and the `skills/` playbooks this plugin serves. Older engines still answer
+  the tools, but they ignore the explicit `id` argument of `new-branch-id`
+  and mint a random id instead.
+- Node >= 24 on `PATH` for the engine process: speccode declares
+  `engines.node >= 24`. The plugin itself only needs Node >= 20.
 - A git repository: speccode is a git workflow orchestrator, and calls outside
   one fail with an explicit error instead of guessing a root.
 
@@ -113,7 +117,8 @@ npm i -g speccode
 checkout (or any reachable speccode-mcp) whenever the engine contract moves:
 
 ```sh
-node tools/gen-tools-json.mjs /path/to/speccode-development
+# against a checkout of the engine release you target (for example tag v0.9.7)
+node tools/gen-tools-json.mjs /path/to/speccode
 ```
 
 The generation command, the speccode version and the contract version are

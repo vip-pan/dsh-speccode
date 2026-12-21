@@ -75,6 +75,20 @@ try {
   assert.match(b.content?.[0]?.text ?? '', /[0-9a-f]{8}/, 'new-branch-id must yield 8 hex chars')
   console.log('concurrent calls ok')
 
+  // An explicit id is validated and returned as-is (speccode >= 0.9.7);
+  // older engines ignored the argument and minted a random id instead.
+  const reused = JSON.parse((await first.callTool('new-branch-id', { id: 'abcdef12' })).content[0].text.match(/\{[\s\S]*\}/)?.[0] ?? '{}')
+  assert.equal(reused.ok, true)
+  assert.equal(reused.id, 'abcdef12', 'an explicit id must be reused, not replaced')
+  console.log('new-branch-id explicit id ok')
+
+  // An invalid explicit id is rejected instead of silently ignored.
+  await assert.rejects(
+    first.callTool('new-branch-id', { id: 'ABC' }),
+    error => error.name === 'SpeccodeToolError' && /invalid branch id/.test(error.message),
+  )
+  console.log('new-branch-id invalid id rejected')
+
   const branch = process.env.SPECCODE_TEST_BRANCH ?? 'feature/1a2b3c4d-test-branch'
   const parsed = await first.callTool('parse-branch', { branch })
   assert.ok(parsed.content?.[0]?.text?.length > 0)

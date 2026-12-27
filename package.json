@@ -1,6 +1,6 @@
 {
   "name": "dsh-speccode",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Speccode workflow-orchestration tools for DeepSeek Harness: ten engine tools bridged over stdio MCP plus one meta tool that serves the 23 command playbooks.",
   "type": "module",
   "license": "MIT",
@@ -40,7 +40,7 @@
   ],
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.2.1-rc.2 <0.4.0-0"
+    "dsh": ">=0.2.1-rc.2"
   },
   "dsh": {
     "bundle": {
